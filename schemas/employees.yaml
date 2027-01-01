@@ -1,0 +1,38 @@
+id: employees
+name: Employee roster
+description: >
+  Expected format for HR employee roster uploads. One header row on the
+  Employees sheet, followed by one row per employee.
+sheet_name: Employees
+allow_extra_columns: false
+columns:
+  - name: employee_id
+    type: string
+    required: true
+    unique: true
+    aliases: [emp_id, employee id, id, emp id]
+  - name: full_name
+    type: string
+    required: true
+    aliases: [name, employee_name, employee name, full name]
+  - name: email
+    type: email
+    required: true
+    unique: true
+    aliases: [email_address, e-mail, mail]
+  - name: hire_date
+    type: date
+    required: true
+    date_formats: ["%Y-%m-%d", "%m/%d/%Y", "%d-%m-%Y", "%Y/%m/%d"]
+    aliases: [start_date, hired_on, hire date, start date]
+  - name: salary
+    type: number
+    required: true
+    min: 0
+    aliases: [annual_salary, pay, compensation]
+  - name: department
+    type: string
+    required: true
+    enum: [Engineering, Sales, HR, Finance, Operations]
+    aliases: [dept, team, org_unit]
+

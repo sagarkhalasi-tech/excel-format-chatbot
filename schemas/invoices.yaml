@@ -1,0 +1,36 @@
+id: invoices
+name: Invoice line items
+description: >
+  Expected format for accounts payable invoice line uploads. Header row on
+  the Invoices sheet, one row per line item.
+sheet_name: Invoices
+allow_extra_columns: false
+columns:
+  - name: invoice_id
+    type: string
+    required: true
+    aliases: [invoice number, invoice_no, inv_id, "invoice #"]
+  - name: vendor
+    type: string
+    required: true
+    aliases: [supplier, vendor_name, vendor name]
+  - name: invoice_date
+    type: date
+    required: true
+    date_formats: ["%Y-%m-%d", "%m/%d/%Y", "%d/%m/%Y"]
+    aliases: [date, inv_date, invoice date]
+  - name: amount
+    type: number
+    required: true
+    min: 0
+    aliases: [total, line_amount, price]
+  - name: currency
+    type: string
+    required: true
+    enum: [USD, EUR, GBP, INR]
+    aliases: [curr, ccy]
+  - name: due_date
+    type: date
+    required: true
+    date_formats: ["%Y-%m-%d", "%m/%d/%Y", "%d/%m/%Y"]
+    aliases: [payment_due, due, due date]
