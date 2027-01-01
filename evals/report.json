@@ -1,0 +1,450 @@
+{
+  "overall": 1.0,
+  "case_count": 31,
+  "formats": {
+    "correct_file": {
+      "cases": 3.0,
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0
+    },
+    "wrong_header_names": {
+      "cases": 3.0,
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0
+    },
+    "shuffled_column_order": {
+      "cases": 3.0,
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0
+    },
+    "missing_required_column": {
+      "cases": 3.0,
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0
+    },
+    "extra_columns": {
+      "cases": 3.0,
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0
+    },
+    "mixed_date_formats": {
+      "cases": 3.0,
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0
+    },
+    "numbers_as_text_currency": {
+      "cases": 3.0,
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0
+    },
+    "blank_and_duplicate_rows": {
+      "cases": 3.0,
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0
+    },
+    "multi_sheet_wrong_sheet": {
+      "cases": 3.0,
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0
+    },
+    "title_row_and_csv": {
+      "cases": 4.0,
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0
+    }
+  },
+  "cases": [
+    {
+      "format_id": "correct_file",
+      "case_id": "correct_basic",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "no issues as expected",
+        "fix not required; fixed_rows=2"
+      ]
+    },
+    {
+      "format_id": "correct_file",
+      "case_id": "correct_single_row",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "no issues as expected",
+        "fix not required; fixed_rows=1"
+      ]
+    },
+    {
+      "format_id": "correct_file",
+      "case_id": "correct_finance_dept",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "no issues as expected",
+        "fix not required; fixed_rows=1"
+      ]
+    },
+    {
+      "format_id": "wrong_header_names",
+      "case_id": "aliases_common",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['header_mismatch'] expected=['header_mismatch']",
+        "fixable expected; produced 1 fixed row(s), unfixed=[]"
+      ]
+    },
+    {
+      "format_id": "wrong_header_names",
+      "case_id": "aliases_mixed_case",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['header_mismatch'] expected=['header_mismatch']",
+        "fixable expected; produced 1 fixed row(s), unfixed=[]"
+      ]
+    },
+    {
+      "format_id": "wrong_header_names",
+      "case_id": "aliases_spaced",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['header_mismatch'] expected=['header_mismatch']",
+        "fixable expected; produced 1 fixed row(s), unfixed=[]"
+      ]
+    },
+    {
+      "format_id": "shuffled_column_order",
+      "case_id": "reverse_order",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['column_order'] expected=['column_order']",
+        "fix not required; fixed_rows=1"
+      ]
+    },
+    {
+      "format_id": "shuffled_column_order",
+      "case_id": "middle_swap",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['column_order'] expected=['column_order']",
+        "fix not required; fixed_rows=1"
+      ]
+    },
+    {
+      "format_id": "shuffled_column_order",
+      "case_id": "rotated_left",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['column_order'] expected=['column_order']",
+        "fix not required; fixed_rows=1"
+      ]
+    },
+    {
+      "format_id": "missing_required_column",
+      "case_id": "missing_salary",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['missing_column', 'missing_value'] expected=['missing_column', 'missing_value']",
+        "fix not required; fixed_rows=0"
+      ]
+    },
+    {
+      "format_id": "missing_required_column",
+      "case_id": "missing_email",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['missing_column', 'missing_value'] expected=['missing_column', 'missing_value']",
+        "fix not required; fixed_rows=0"
+      ]
+    },
+    {
+      "format_id": "missing_required_column",
+      "case_id": "missing_employee_id",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['missing_column', 'missing_value'] expected=['missing_column', 'missing_value']",
+        "fix not required; fixed_rows=0"
+      ]
+    },
+    {
+      "format_id": "extra_columns",
+      "case_id": "extra_notes",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['extra_column'] expected=['extra_column']",
+        "fixable expected; produced 1 fixed row(s), unfixed=[]"
+      ]
+    },
+    {
+      "format_id": "extra_columns",
+      "case_id": "extra_manager",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['extra_column'] expected=['extra_column']",
+        "fixable expected; produced 1 fixed row(s), unfixed=[]"
+      ]
+    },
+    {
+      "format_id": "extra_columns",
+      "case_id": "extra_two_cols",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['extra_column'] expected=['extra_column']",
+        "fixable expected; produced 1 fixed row(s), unfixed=[]"
+      ]
+    },
+    {
+      "format_id": "mixed_date_formats",
+      "case_id": "us_slash_dates",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "no issues as expected",
+        "fix not required; fixed_rows=1"
+      ]
+    },
+    {
+      "format_id": "mixed_date_formats",
+      "case_id": "mixed_parseable",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "no issues as expected",
+        "fix not required; fixed_rows=2"
+      ]
+    },
+    {
+      "format_id": "mixed_date_formats",
+      "case_id": "invalid_date_value",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['invalid_date'] expected=['invalid_date']",
+        "fix not required; fixed_rows=0"
+      ]
+    },
+    {
+      "format_id": "numbers_as_text_currency",
+      "case_id": "dollar_commas",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "no issues as expected",
+        "fix not required; fixed_rows=1"
+      ]
+    },
+    {
+      "format_id": "numbers_as_text_currency",
+      "case_id": "plain_text_number",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "no issues as expected",
+        "fix not required; fixed_rows=1"
+      ]
+    },
+    {
+      "format_id": "numbers_as_text_currency",
+      "case_id": "unparseable_salary",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['invalid_type'] expected=['invalid_type']",
+        "fix not required; fixed_rows=0"
+      ]
+    },
+    {
+      "format_id": "blank_and_duplicate_rows",
+      "case_id": "trailing_blank_rows",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['empty_row'] expected=['empty_row']",
+        "fixable expected; produced 2 fixed row(s), unfixed=[]"
+      ]
+    },
+    {
+      "format_id": "blank_and_duplicate_rows",
+      "case_id": "duplicate_employee_id",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['duplicate_value'] expected=['duplicate_value']",
+        "fixable expected; produced 1 fixed row(s), unfixed=[3]"
+      ]
+    },
+    {
+      "format_id": "blank_and_duplicate_rows",
+      "case_id": "exact_duplicate_row",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['duplicate_row', 'duplicate_value'] expected=['duplicate_row', 'duplicate_value']",
+        "fixable expected; produced 1 fixed row(s), unfixed=[3]"
+      ]
+    },
+    {
+      "format_id": "multi_sheet_wrong_sheet",
+      "case_id": "data_on_sheet1",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['extra_sheet', 'missing_sheet'] expected=['extra_sheet', 'missing_sheet']",
+        "fixable expected; produced 1 fixed row(s), unfixed=[]"
+      ]
+    },
+    {
+      "format_id": "multi_sheet_wrong_sheet",
+      "case_id": "employees_plus_archive",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['extra_sheet'] expected=['extra_sheet']",
+        "fix not required; fixed_rows=1"
+      ]
+    },
+    {
+      "format_id": "multi_sheet_wrong_sheet",
+      "case_id": "only_archive_sheet",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['extra_sheet', 'missing_sheet'] expected=['extra_sheet', 'missing_sheet']",
+        "fixable expected; produced 1 fixed row(s), unfixed=[]"
+      ]
+    },
+    {
+      "format_id": "title_row_and_csv",
+      "case_id": "title_row_q1_export",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['title_row'] expected=['title_row']",
+        "fix not required; fixed_rows=1"
+      ]
+    },
+    {
+      "format_id": "title_row_and_csv",
+      "case_id": "csv_canonical",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['wrong_sheet'] expected=['wrong_sheet']",
+        "fix not required; fixed_rows=1"
+      ]
+    },
+    {
+      "format_id": "title_row_and_csv",
+      "case_id": "csv_alias_headers",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['header_mismatch', 'wrong_sheet'] expected=['header_mismatch', 'wrong_sheet']",
+        "fixable expected; produced 1 fixed row(s), unfixed=[]"
+      ]
+    },
+    {
+      "format_id": "title_row_and_csv",
+      "case_id": "title_row_with_blank",
+      "detection": 1.0,
+      "fix": 1.0,
+      "json": 1.0,
+      "overall": 1.0,
+      "notes": [
+        "codes actual=['title_row'] expected=['title_row']",
+        "fix not required; fixed_rows=1"
+      ]
+    }
+  ]
+}
