@@ -63,6 +63,43 @@ Edit or add files under `schemas/`.
 pytest tests/unit -q
 ```
 
+## Evals
+
+Ten intentionally different input formats, each with multiple cases (31 total):
+
+1. correct file
+2. wrong / alias header names
+3. shuffled column order
+4. missing required column
+5. extra columns
+6. mixed date formats
+7. numbers as text / currency symbols
+8. blank and duplicate rows
+9. multiple / wrong sheets
+10. title row above headers + CSV uploads
+
+```bash
+python scripts/generate_eval_fixtures.py
+python evals/runner.py
+```
+
+### Latest scores
+
+| Format | Cases | Detection | Fix | JSON | Overall |
+|---|---:|---:|---:|---:|---:|
+| correct_file | 3 | 1.00 | 1.00 | 1.00 | 1.00 |
+| wrong_header_names | 3 | 1.00 | 1.00 | 1.00 | 1.00 |
+| shuffled_column_order | 3 | 1.00 | 1.00 | 1.00 | 1.00 |
+| missing_required_column | 3 | 1.00 | 1.00 | 1.00 | 1.00 |
+| extra_columns | 3 | 1.00 | 1.00 | 1.00 | 1.00 |
+| mixed_date_formats | 3 | 1.00 | 1.00 | 1.00 | 1.00 |
+| numbers_as_text_currency | 3 | 1.00 | 1.00 | 1.00 | 1.00 |
+| blank_and_duplicate_rows | 3 | 1.00 | 1.00 | 1.00 | 1.00 |
+| multi_sheet_wrong_sheet | 3 | 1.00 | 1.00 | 1.00 | 1.00 |
+| title_row_and_csv | 4 | 1.00 | 1.00 | 1.00 | 1.00 |
+
+**Overall: 100%** across detection accuracy, fix accuracy and JSON correctness. Full detail is in `evals/report.md`.
+
 ## API sketch
 
 - `GET /api/health` — liveness
@@ -81,5 +118,5 @@ After a successful validate/fix, the API stores a short-lived artifact and retur
 
 - [x] Schema-driven validator + chat upload UI
 - [x] Auto-fix + Excel/JSON downloads
-- [ ] Eval suite (10 input formats × multiple cases)
+- [x] Eval suite (10 input formats × multiple cases)
 - [ ] Playwright E2E + CI

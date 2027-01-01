@@ -19,8 +19,6 @@ blob-report/
 *.xlsx~
 .idea/
 .vscode/
-evals/report.json
-evals/report.md
 app/tmp/
 /tmp/
 
