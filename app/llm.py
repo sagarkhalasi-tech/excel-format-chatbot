@@ -16,20 +16,25 @@ class RuleBasedResponder:
     """Deterministic fallback used when no API key is configured."""
 
     def explain(self, schema: SchemaConfig, result: ValidationResult, fixed: bool) -> str:
-        base = format_issues_for_chat(result)
         if not fixed:
-            return base
+            return format_issues_for_chat(result)
 
         lines = [
-            base,
-            "",
             f"Applied auto-fix against '{schema.name}'.",
             f"Recovered {len(result.fixed_records)} row(s) in canonical column order.",
         ]
+        if result.issues:
+            lines.append("")
+            lines.append(f"Repair notes ({len(result.issues)}):")
+            for index, issue in enumerate(result.issues, start=1):
+                lines.append(f"{index}. [{issue.severity.value}] {issue.message}")
         if result.unfixed_rows:
             rows = ", ".join(str(row) for row in result.unfixed_rows)
             lines.append(f"Could not repair row(s): {rows}.")
-        lines.append("Download the corrected Excel, JSON data, or validation report below.")
+        if result.fixed_records:
+            lines.append(
+                "Download the corrected Excel, JSON data, or validation report below."
+            )
         return "\n".join(lines)
 
 

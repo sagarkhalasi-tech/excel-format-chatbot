@@ -1,8 +1,10 @@
 # SchemaCheck
 
-Excel uploads fail quietly in a lot of ops and finance workflows: wrong headers, dates as text, currency symbols in amount columns, a title row above the real header. SchemaCheck is a small chat UI that validates a workbook against a declared schema, lists every problem in plain language, and returns the rows as JSON.
+Excel uploads fail quietly in a lot of ops and finance workflows: wrong headers, dates as text, currency symbols in amount columns, a title row above the real header. SchemaCheck is a small chat UI that validates a workbook against a declared schema, lists every problem in plain language, auto-fixes what it can, and returns the rows as JSON.
 
 This repo is a portfolio project by **Sagar Khalasi** (Sr. Staff SDET / QE → AI engineering & AI testing). The focus is deterministic validation you can unit test and eval, with an optional LLM hook later for friendlier replies / fuzzy header mapping.
+
+![SchemaCheck chat UI validating an Excel upload](docs/schemacheck-chat.png)
 
 ## What it does
 
@@ -11,8 +13,6 @@ This repo is a portfolio project by **Sagar Khalasi** (Sr. Staff SDET / QE → A
 3. Issues show up in the chat transcript with severity and row/column context.
 4. When auto-fix is on, recoverable problems are repaired (alias headers, column order, dates/numbers, empty/duplicate rows, title rows).
 5. Corrected Excel, JSON data, and a validation report are downloadable from the chat reply.
-
-Evals and Playwright coverage ship in follow-up changes.
 
 ## Architecture
 
@@ -63,6 +63,17 @@ Edit or add files under `schemas/`.
 pytest tests/unit -q
 ```
 
+### Playwright
+
+```bash
+cd e2e
+npm install
+npx playwright install chromium
+npm test
+```
+
+The Playwright config boots the app automatically. Coverage includes valid uploads, each major format failure class, downloads, unsupported files and empty uploads. Page objects live under `e2e/pages/`.
+
 ## Evals
 
 Ten intentionally different input formats, each with multiple cases (31 total):
@@ -100,11 +111,19 @@ python evals/runner.py
 
 **Overall: 100%** across detection accuracy, fix accuracy and JSON correctness. Full detail is in `evals/report.md`.
 
+## CI
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on pull requests:
+
+1. `pytest` unit tests
+2. `python evals/runner.py`
+3. Playwright Chromium (headless)
+
 ## API sketch
 
 - `GET /api/health` — liveness
 - `GET /api/schemas` — available schemas
-- `POST /api/chat` — `message`, `schema_id`, optional `file`
+- `POST /api/chat` — `message`, `schema_id`, optional `file`, `autofix`
 
 ## Downloads
 
@@ -119,4 +138,4 @@ After a successful validate/fix, the API stores a short-lived artifact and retur
 - [x] Schema-driven validator + chat upload UI
 - [x] Auto-fix + Excel/JSON downloads
 - [x] Eval suite (10 input formats × multiple cases)
-- [ ] Playwright E2E + CI
+- [x] Playwright E2E + CI
