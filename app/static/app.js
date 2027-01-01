@@ -7,12 +7,37 @@ const fileInput = document.getElementById("fileInput");
 const fileLabel = document.getElementById("fileLabel");
 const statusEl = document.getElementById("status");
 const sendButton = document.getElementById("sendButton");
+const autofixToggle = document.getElementById("autofixToggle");
 
 let schemas = [];
 
 function setStatus(text, kind = "") {
   statusEl.textContent = text;
   statusEl.className = `status ${kind}`.trim();
+}
+
+function appendDownloads(bubble, artifactId) {
+  if (!artifactId) {
+    return;
+  }
+  const row = document.createElement("div");
+  row.className = "download-row";
+
+  const links = [
+    ["Corrected Excel", `/api/download/${artifactId}.xlsx`],
+    ["JSON data", `/api/download/${artifactId}.json`],
+    ["Validation report", `/api/download/${artifactId}.report.json`],
+  ];
+
+  for (const [label, href] of links) {
+    const anchor = document.createElement("a");
+    anchor.className = "download-link";
+    anchor.href = href;
+    anchor.textContent = label;
+    anchor.setAttribute("download", "");
+    row.appendChild(anchor);
+  }
+  bubble.appendChild(row);
 }
 
 function appendBubble(role, content, meta = {}) {
@@ -35,6 +60,7 @@ function appendBubble(role, content, meta = {}) {
     bubble.appendChild(pre);
   }
 
+  appendDownloads(bubble, meta.artifact_id);
   messagesEl.appendChild(bubble);
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
@@ -93,6 +119,7 @@ chatForm.addEventListener("submit", async (event) => {
   const formData = new FormData();
   formData.append("message", message);
   formData.append("schema_id", schemaSelect.value);
+  formData.append("autofix", autofixToggle.checked ? "true" : "false");
   if (file) {
     formData.append("file", file);
   }
@@ -113,11 +140,14 @@ chatForm.addEventListener("submit", async (event) => {
     for (const item of assistantMessages) {
       appendBubble("assistant", item.content, {
         json_preview: payload.json_preview,
+        artifact_id: payload.artifact_id,
       });
     }
 
     if (payload.validation?.valid) {
       setStatus("Validation passed.", "ok");
+    } else if (payload.json_preview?.length) {
+      setStatus("Auto-fix produced downloadable output.", "ok");
     } else if (payload.validation) {
       setStatus("Validation found issues.", "error");
     } else {
@@ -134,7 +164,7 @@ chatForm.addEventListener("submit", async (event) => {
 
 appendBubble(
   "assistant",
-  "Drop an .xlsx, .xls, or .csv file here. I will validate it against the selected schema and list every problem I find."
+  "Drop an .xlsx, .xls, or .csv file here. I validate it against the selected schema, list every problem, auto-fix when I can, and return JSON plus downloads."
 );
 
 loadSchemas().catch((error) => {

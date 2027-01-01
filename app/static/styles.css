@@ -235,6 +235,34 @@ pre.json-block {
   font-size: 0.82rem;
 }
 
+.toggle {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.download-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.download-link {
+  display: inline-block;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--brand);
+  color: var(--brand-deep);
+  text-decoration: none;
+  background: rgba(15, 92, 76, 0.06);
+}
+
+.download-link:hover {
+  background: rgba(15, 92, 76, 0.12);
+}
+
 @media (max-width: 720px) {
   .shell {
     width: min(100% - 1rem, 960px);

@@ -9,9 +9,10 @@ This repo is a portfolio project by **Sagar Khalasi** (Sr. Staff SDET / QE → A
 1. You pick a schema (`employees` or `invoices`) and upload `.xlsx`, `.xls`, or `.csv`.
 2. The bot checks sheet name, headers, column order, required values, types, dates, enums, duplicates, empty rows, and title rows above the header.
 3. Issues show up in the chat transcript with severity and row/column context.
-4. Valid rows are returned as JSON in the response payload (and rendered in the UI).
+4. When auto-fix is on, recoverable problems are repaired (alias headers, column order, dates/numbers, empty/duplicate rows, title rows).
+5. Corrected Excel, JSON data, and a validation report are downloadable from the chat reply.
 
-Auto-fix / corrected Excel download ships in a follow-up change. Evals and Playwright coverage come after that.
+Evals and Playwright coverage ship in follow-up changes.
 
 ## Architecture
 
@@ -21,12 +22,14 @@ browser (static chat UI)
         ▼
 FastAPI  `/api/chat`
         │
-        ├─ parser   (.xlsx / .xls / .csv → sheet matrices)
-        ├─ schema   (YAML under schemas/)
-        └─ validator (issues + coerced records)
+        ├─ parser    (.xlsx / .xls / .csv → sheet matrices)
+        ├─ schema    (YAML under schemas/)
+        ├─ validator (issues + coerced records)
+        ├─ fixer     (deterministic repairs)
+        └─ exporters (xlsx / json / report downloads)
 ```
 
-Schemas are plain YAML. No API key is required for the default path.
+Schemas are plain YAML. Chat copy goes through a small responder interface: rule-based by default, optional `OPENAI_API_KEY` for a smarter path later. No key is required for local use, tests, or evals.
 
 ## Quick start
 
@@ -66,9 +69,17 @@ pytest tests/unit -q
 - `GET /api/schemas` — available schemas
 - `POST /api/chat` — `message`, `schema_id`, optional `file`
 
+## Downloads
+
+After a successful validate/fix, the API stores a short-lived artifact and returns `artifact_id`:
+
+- `GET /api/download/{id}.xlsx` — corrected workbook
+- `GET /api/download/{id}.json` — row data
+- `GET /api/download/{id}.report.json` — validation/fix report
+
 ## Project status
 
 - [x] Schema-driven validator + chat upload UI
-- [ ] Auto-fix + Excel/JSON downloads
+- [x] Auto-fix + Excel/JSON downloads
 - [ ] Eval suite (10 input formats × multiple cases)
 - [ ] Playwright E2E + CI
