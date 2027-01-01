@@ -147,11 +147,12 @@ async def chat(
     responder = get_responder()
     assistant_text = responder.explain(schema, result_for_reply, fixed=fixed)
 
-    records = (
-        fixed_result.fixed_records
-        if fixed_result is not None and fixed_result.fixed_records
-        else validation.records
-    )
+    if fixed_result is not None and fixed_result.fixed_records:
+        records = fixed_result.fixed_records
+    elif validation.valid:
+        records = validation.records
+    else:
+        records = []
 
     artifact_id = None
     if records:
