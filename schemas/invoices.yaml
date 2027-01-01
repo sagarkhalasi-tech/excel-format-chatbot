@@ -9,7 +9,7 @@ columns:
   - name: invoice_id
     type: string
     required: true
-    aliases: [invoice number, invoice_no, inv_id, invoice #]
+    aliases: [invoice number, invoice_no, inv_id, "invoice #"]
   - name: vendor
     type: string
     required: true
