@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SchemaCheck — Excel Format Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <h1 class="brand">SchemaCheck</h1>
+        <p class="lede">
+          Upload an employee roster or invoice workbook. The bot checks headers,
+          types, dates, duplicates and sheet shape, then shows a clear issue list
+          and JSON output.
+        </p>
+      </header>
+
+      <section class="chat-panel" aria-label="Excel validation chat">
+        <div class="toolbar">
+          <div class="field">
+            <label for="schemaSelect">Schema</label>
+            <select id="schemaSelect"></select>
+          </div>
+          <div class="field">
+            <label for="schemaHint">Expected columns</label>
+            <div id="schemaHint" class="file-chip">Loading schemas…</div>
+          </div>
+        </div>
+
+        <div id="messages" class="messages" role="log" aria-live="polite"></div>
+
+        <form id="chatForm" class="composer">
+          <div class="composer-row">
+            <input
+              id="messageInput"
+              type="text"
+              name="message"
+              placeholder="Ask about the schema or describe the file…"
+              autocomplete="off"
+            />
+            <label class="secondary" style="border: 1px solid var(--line); padding: 0.65rem 0.8rem; cursor: pointer">
+              Choose file
+              <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" hidden />
+            </label>
+            <button type="submit" id="sendButton">Validate</button>
+          </div>
+          <div class="composer-row">
+            <span id="fileLabel" class="file-chip">No file selected</span>
+            <span id="status" class="status"></span>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
